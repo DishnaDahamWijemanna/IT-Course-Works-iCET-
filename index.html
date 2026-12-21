@@ -1,13 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="Main.css">
-    <link rel="icone" href="">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DailyMart POS</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="Main.css">
 </head>
 <body>
-    
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="brand"><img src="images/logo.png" alt="" class="logo"> <span>DailyMart</span> POS</div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav class="nav" id="nav">
+      <button class="nav-link active" data-page="pos">POS</button>
+      <button class="nav-link" data-page="products">Products</button>
+      <button class="nav-link" data-page="customers">Customers</button>
+      <button class="nav-link" data-page="orders">Orders</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== POS page ===== -->
+    <section class="page active" id="page-pos">
+      <div class="pos-layout">
+
+        <!-- Product list -->
+        <div class="panel">
+          <div class="toolbar">
+            <input type="search" id="posSearch" placeholder="Search products...">
+            <select id="posCategory">
+              <option value="All">All categories</option>
+            </select>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+
+        <!-- Cart -->
+        <aside class="panel cart">
+          <h2>Cart</h2>
+          <label class="field">
+            Customer
+            <select id="cartCustomer"></select>
+          </label>
+
+          <ul class="cart-list" id="cartList"></ul>
+
+          <div class="totals">
+            <div><span>Subtotal</span><span id="subtotal">Rs. 0.00</span></div>
+            <div><span>Tax (<span id="taxRateLabel"></span>%)</span><span id="tax">Rs. 0.00</span></div>
+            <div class="grand"><span>Total</span><span id="total">Rs. 0.00</span></div>
+          </div>
+
+          <div class="cart-actions">
+            <button class="btn btn-light" id="clearCartBtn">Clear</button>
+            <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== Products page (CRUD) ===== -->
+    <section class="page" id="page-products">
+      <div class="panel">
+        <h2>Products</h2>
+        <form class="crud-form" id="productForm">
+          <input type="hidden" id="productId">
+          <input type="text" id="productName" placeholder="Name" required>
+          <select id="productCategory" required>
+            <option>Fruits &amp; Veg</option>
+            <option>Dairy</option>
+            <option>Bakery</option>
+            <option>Beverages</option>
+            <option>Household</option>
+          </select>
+          <input type="number" id="productPrice" placeholder="Price" min="0" step="0.01" required>
+          <input type="number" id="productStock" placeholder="Stock" min="0" step="1" required>
+          <input type="text" id="productImage" placeholder="Image (e.g. images/eggs.jpg)">
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary" id="productSaveBtn">Add</button>
+            <button type="button" class="btn btn-light" id="productCancelBtn">Cancel</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+            <tbody id="productTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Customers page (CRUD) ===== -->
+    <section class="page" id="page-customers">
+      <div class="panel">
+        <h2>Customers</h2>
+        <form class="crud-form" id="customerForm">
+          <input type="hidden" id="customerId">
+          <input type="text" id="customerName" placeholder="Name" required>
+          <input type="tel" id="customerPhone" placeholder="Phone" required>
+          <input type="email" id="customerEmail" placeholder="Email (optional)">
+          <div class="form-buttons">
+            <button type="submit" class="btn btn-primary" id="customerSaveBtn">Add</button>
+            <button type="button" class="btn btn-light" id="customerCancelBtn">Cancel</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th></th></tr></thead>
+            <tbody id="customerTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Orders page (CRUD) ===== -->
+    <section class="page" id="page-orders">
+      <div class="panel">
+        <h2>Orders</h2>
+        <p class="hint">New orders are created from the POS page with Checkout.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+            <tbody id="orderTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Receipt / order details popup ===== -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div id="modalContent"></div>
+      <div class="cart-actions">
+        <button class="btn btn-light" id="modalPrintBtn">Print</button>
+        <button class="btn btn-primary" id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
