@@ -11,16 +11,16 @@ const CATEGORY_ICONS = {
 
 // ---------- Starting data (used only the first time) ----------
 const SAMPLE_PRODUCTS = [
-  { id: 1, name: "Bananas (1kg)", category: "Fruits & Veg", price: 380, stock: 40, image: "images/bananas.jpg" },
-  { id: 2, name: "Carrots (500g)", category: "Fruits & Veg", price: 220, stock: 30, image: "images/carrots.jpg" },
-  { id: 3, name: "Fresh Milk 1L", category: "Dairy", price: 450, stock: 25, image: "images/milk.jpg" },
-  { id: 4, name: "Cheddar Cheese", category: "Dairy", price: 1250, stock: 12, image: "images/cheese.jpg" },
-  { id: 5, name: "White Bread", category: "Bakery", price: 180, stock: 20, image: "images/bread.jpg" },
-  { id: 6, name: "Butter Cake", category: "Bakery", price: 650, stock: 8, image: "images/cake.jpg" },
-  { id: 7, name: "Orange Juice 1L", category: "Beverages", price: 590, stock: 18, image: "images/orange-juice.jpg" },
-  { id: 8, name: "Mineral Water 1.5L", category: "Beverages", price: 150, stock: 60, image: "images/water.jpg" },
-  { id: 9, name: "Dish Soap", category: "Household", price: 340, stock: 22, image: "images/dish-soap.jpg" },
-  { id: 10, name: "Toilet Paper (4)", category: "Household", price: 520, stock: 15, image: "images/toilet-paper.jpg" }
+  { id: 1, name: "Bananas (1kg)", category: "Fruits & Veg", price: 380, stock: 40, image: "src/images/bananas.jpg" },
+  { id: 2, name: "Carrots (500g)", category: "Fruits & Veg", price: 220, stock: 30, image: "src/images/carrots.jpg" },
+  { id: 3, name: "Fresh Milk 1L", category: "Dairy", price: 450, stock: 25, image: "src/images/milk.jpg" },
+  { id: 4, name: "Cheddar Cheese", category: "Dairy", price: 1250, stock: 12, image: "src/images/cheese.jpg" },
+  { id: 5, name: "White Bread", category: "Bakery", price: 180, stock: 20, image: "src/images/bread.jpg" },
+  { id: 6, name: "Butter Cake", category: "Bakery", price: 650, stock: 8, image: "src/images/cake.jpg" },
+  { id: 7, name: "Orange Juice 1L", category: "Beverages", price: 590, stock: 18, image: "src/images/orange-juice.jpg" },
+  { id: 8, name: "Mineral Water 1.5L", category: "Beverages", price: 150, stock: 60, image: "src/images/water.jpg" },
+  { id: 9, name: "Dish Soap", category: "Household", price: 340, stock: 22, image: "src/images/dish-soap.jpg" },
+  { id: 10, name: "Toilet Paper (4)", category: "Household", price: 520, stock: 15, image: "src/images/toilet-paper.jpg" }
 ];
 
 const SAMPLE_CUSTOMERS = [
